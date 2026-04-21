@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asia 2026 — Rodrigo, Leticia & Leonidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cn:#c0392b;--cn-l:#fdf0ef;--jp:#7d3c98;--jp-l:#f5eef8;
+  --gold:#c9993a;--dark:#1a1a2e;--mid:#555570;--light:#f8f8fc;
+  --border:#e4e4f0;--eat:#1e8449;--eat-bg:#eafaf1;
+  --see:#1a6fa8;--see-bg:#eaf4fb;--bar:#d35400;--bar-bg:#fef5ec;
+  --tip:#6c3483;--tip-bg:#f5eef8;--fair:#a93226;--fair-bg:#fdf0ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--dark);line-height:1.6;font-size:14px}
+a{color:inherit;text-decoration:none}
+
+/* HERO */
+.hero{background:var(--dark);color:#fff;padding:56px 40px 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#0d0d1a 0%,#16213e 60%,#0f3460 100%)}
+.hc{position:relative;z-index:1}
+.hero-sub{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;margin-bottom:6px}
+.hero-dates{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:24px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid rgba(255,255,255,.2);color:#fff}
+.p-cn{background:rgba(192,57,43,.3);border-color:rgba(192,57,43,.5)}
+.p-jp{background:rgba(125,60,152,.3);border-color:rgba(125,60,152,.5)}
+
+/* SUMMARY */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:24px 32px;background:#fff;border-bottom:1px solid var(--border)}
+.sum-card{text-align:center;padding:14px 10px;background:var(--light);border-radius:10px}
+.sum-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700}
+.sum-label{font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* HOTEL CARDS */
+.hotels-section{padding:24px 32px}
+.section-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:16px}
+.hotel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:8px}
+.hotel-card{background:#fff;border-radius:14px;border:1px solid var(--border);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.hotel-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.hotel-img-wrap{position:relative;display:block;overflow:hidden}
+.hotel-img{width:100%;height:160px;object-fit:cover;display:block;transition:transform .3s}
+.hotel-card:hover .hotel-img{transform:scale(1.05)}
+.hotel-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55) 100%);display:flex;align-items:flex-end;padding:10px 14px;opacity:0;transition:opacity .2s}
+.hotel-card:hover .hotel-img-overlay{opacity:1}
+.hotel-img-overlay span{color:#fff;font-size:11px;font-weight:600;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+.hotel-body{padding:14px 16px}
+.hotel-name{font-size:15px;font-weight:600;margin-bottom:2px}
+.hotel-dates{font-size:11px;color:var(--mid);margin-bottom:8px}
+.hotel-stars{color:#f0a500;font-size:13px;margin-bottom:8px}
+.hotel-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.htag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px}
+.htag-gym{background:#eafaf1;color:#1e8449}
+.htag-cafe{background:#fef9ec;color:#a04000}
+.htag-pool{background:#e8f4fb;color:#1a6fa8}
+.htag-spa{background:#f5eef8;color:#6c3483}
+.htag-no{background:#f5f5f5;color:#888}
+.hotel-loc{font-size:12px;color:var(--mid);margin-bottom:6px}
+.hotel-dist{font-size:12px;color:var(--see);font-weight:500}
+.hotel-transport{font-size:11px;color:var(--mid);margin-top:4px;padding-top:6px;border-top:0.5px solid var(--border)}
+.hotel-links{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.hlink{flex:1;text-align:center;font-size:11px;font-weight:600;padding:7px 8px;border-radius:7px;background:var(--light);color:var(--dark);transition:background .15s,transform .1s;border:1px solid var(--border)}
+.hlink:hover{background:var(--dark);color:#fff;transform:translateY(-1px)}
+.hlink.primary{background:var(--dark);color:#fff}
+.hlink.primary:hover{background:var(--gold);color:var(--dark)}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:14px 32px;border-bottom:1px solid var(--border);background:#fff}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mid)}
+.ldot{width:26px;height:14px;border-radius:3px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* CANTON FAIR */
+.fair-banner{margin:24px 32px;background:var(--dark);border-radius:14px;padding:22px 26px;color:#fff;position:relative;overflow:hidden}
+.fair-banner::before{content:'CANTON FAIR';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:72px;font-weight:700;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none}
+.fair-top{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.fair-badge{background:var(--cn);padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:1px}
+.fair-title{font-family:'Playfair Display',serif;font-size:18px}
+.fair-site-btn{margin-left:auto;background:var(--gold);color:var(--dark);padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.fair-site-btn:hover{background:#fff}
+.fair-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fp{background:rgba(255,255,255,.07);border-radius:9px;padding:12px;border:1px solid rgba(255,255,255,.09)}
+.fp.active{background:rgba(192,57,43,.18);border-color:rgba(192,57,43,.45)}
+.fpn{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.fpd{font-size:13px;font-weight:600;margin-bottom:5px}
+.fpc{font-size:10px;color:rgba(255,255,255,.55);line-height:1.5}
+.fpy{margin-top:7px;font-size:10px;color:#e74c3c;font-weight:500}
+.fair-schedule{margin-top:18px}
+.fst{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.fsr{display:flex;gap:10px;margin-bottom:7px;align-items:flex-start}
+.fsb{flex-shrink:0;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);border-radius:5px;padding:3px 9px;font-size:10px;font-weight:600;min-width:78px;text-align:center}
+.fst2{font-size:11px;color:rgba(255,255,255,.7)}
+.fsn{font-size:10px;color:var(--gold);margin-top:2px}
+.fair-tip{margin-top:14px;font-size:11px;color:rgba(255,255,255,.55);padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
+
+/* SECTION HEADERS */
+.sec-hdr{display:flex;align-items:center;gap:12px;padding:18px 32px 8px}
+.sec-flag{font-size:26px}
+.sec-info h2{font-family:'Playfair Display',serif;font-size:20px}
+.sec-info p{font-size:12px;color:var(--mid)}
+
+/* DAY BLOCKS */
+.days{padding:0 32px 8px}
+.day{background:#fff;border-radius:13px;margin-bottom:12px;border:1px solid var(--border);overflow:hidden}
+.day-hdr{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.day-badge{border-radius:7px;padding:5px 11px;font-size:11px;font-weight:700;white-space:nowrap;color:#fff}
+.cn-b{background:var(--cn)}.jp-b{background:var(--jp)}.fair-b{background:var(--gold);color:var(--dark)}.dark-b{background:var(--dark)}
+.day-title{font-size:15px;font-weight:600}
+.day-sub{font-size:11px;color:var(--mid)}
+.day-body{display:grid;grid-template-columns:1fr 1fr}
+.d-left{padding:14px 18px;border-right:1px solid var(--border)}
+.d-right{padding:14px 18px}
+.d-full{padding:14px 18px}
+
+/* ACTIVITIES */
+.act{display:flex;gap:8px;margin-bottom:9px;align-items:flex-start}
+.ab{flex-shrink:0;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.a-see{background:var(--see-bg);color:var(--see)}
+.a-eat{background:var(--eat-bg);color:var(--eat)}
+.a-bar{background:var(--bar-bg);color:var(--bar)}
+.a-tip{background:var(--tip-bg);color:var(--tip)}
+.a-fair{background:var(--fair-bg);color:var(--fair)}
+.a-fly{background:#f0f0f0;color:#666}
+.at{font-size:12px;line-height:1.5}
+.an{font-weight:600;color:var(--dark);display:block}
+.ad{color:var(--mid);font-size:11px}
+
+/* RESTAURANT CARDS */
+.rtitle{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:10px;margin-top:4px}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:12px}
+.rc{border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:transform .15s,box-shadow .15s;background:#fff}
+.rc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.ri-wrap{position:relative;display:block;overflow:hidden}
+.ri{width:100%;height:120px;object-fit:cover;display:block;background:#ddd;transition:transform .3s}
+.rc:hover .ri{transform:scale(1.06)}
+.rb{padding:8px 10px}
+.rn{font-size:12px;font-weight:600;margin-bottom:2px}
+.rt{font-size:10px;color:var(--mid);margin-bottom:5px}
+.rpr{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.rp{font-size:12px;font-weight:600;color:var(--eat)}
+.rpp{font-size:10px;color:var(--mid)}
+.mbadge{font-size:8px;font-weight:700;background:#c0392b;color:#fff;padding:2px 4px;border-radius:3px}
+.a50{font-size:8px;font-weight:700;background:#c9993a;color:#1a1a2e;padding:2px 4px;border-radius:3px}
+.rlinks{display:flex;gap:4px;margin-top:6px}
+.rlink{flex:1;text-align:center;font-size:10px;font-weight:700;padding:5px 4px;border-radius:5px;background:var(--light);color:var(--dark);border:1px solid var(--border);transition:all .15s;letter-spacing:.3px}
+.rlink:hover{background:var(--dark);color:#fff;transform:translateY(-1px)}
+.rlink.ig:hover{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff;border-color:transparent}
+.rlink.site:hover{background:var(--eat);color:#fff;border-color:var(--eat)}
+
+/* ATTRACTION CARDS */
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:10px}
+.acard{border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:transform .15s}
+.acard:hover{transform:translateY(-2px)}
+.aimg{width:100%;height:100px;object-fit:cover;display:block;background:#eee}
+.ainfo{padding:7px 10px}
+.aname{font-size:12px;font-weight:600;margin-bottom:1px}
+.adet{font-size:10px;color:var(--mid)}
+
+/* FLIGHT ROW */
+.frow{margin:7px 32px;padding:10px 14px;background:var(--dark);color:#fff;border-radius:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fc{font-weight:700;font-size:12px;color:var(--gold);white-space:nowrap}
+.fd{font-size:11px;color:rgba(255,255,255,.65)}
+
+/* BUDGET */
+.budget{padding:24px 32px}
+.btitle{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:14px}
+.btable{width:100%;border-collapse:collapse;font-size:12px}
+.btable th{background:var(--dark);color:#fff;padding:9px 12px;text-align:left;font-weight:500}
+.btable td{padding:9px 12px;border-bottom:1px solid var(--border)}
+.btable tr:hover td{background:var(--light)}
+.btable .tot td{background:var(--dark);color:#fff;font-weight:600}
+.bcn{color:var(--cn);font-weight:600}
+.bjp{color:var(--jp);font-weight:600}
+.btot{color:var(--gold);font-weight:700;font-size:14px}
+.saving{background:#eafaf1;color:#1e8449;font-size:11px;padding:10px 14px;border-radius:8px;margin-top:12px;border:1px solid #a9dfbf}
+
+/* FOOTER */
+.footer{text-align:center;padding:20px;font-size:11px;color:#aaa;border-top:1px solid #eee}
+
+@media(max-width:660px){
+  .hero h1{font-size:30px}
+  .sum-grid,.hotels-section,.fair-banner,.sec-hdr,.days,.budget,.legend{padding-left:14px;padding-right:14px}
+  .fair-banner{margin:12px}
+  .fair-phases{grid-template-columns:1fr}
+  .day-body{grid-template-columns:1fr}
+  .d-left{border-right:none;border-bottom:1px solid var(--border)}
+  .frow{margin:6px 14px}
+  .hotel-cards{grid-template-columns:1fr}
+  .rcards,.acards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero"><div class="hc">
+  <div class="hero-sub">Roteiro de viagem</div>
+  <h1>Asia 2026</h1>
+  <div class="hero-dates">24 Abril — 21 Maio &nbsp;·&nbsp; Rodrigo · Leticia · Leonidas</div>
+  <div class="pills">
+    <span class="pill p-cn">Shanghai</span><span class="pill p-cn">Guangzhou</span>
+    <span class="pill p-cn">Canton Fair</span><span class="pill p-cn">Shenzhen</span>
+    <span class="pill p-cn">Hong Kong</span>
+    <span class="pill p-jp">Tokyo</span><span class="pill p-jp">Osaka</span><span class="pill p-jp">Kyoto</span>
+  </div>
+</div></div>
+
+<!-- SUMMARY -->
+<div class="sum-grid">
+  <div class="sum-card"><div class="sum-num">27</div><div class="sum-label">Dias</div></div>
+  <div class="sum-card"><div class="sum-num">3</div><div class="sum-label">Viajantes</div></div>
+  <div class="sum-card"><div class="sum-num">6</div><div class="sum-label">Hotéis</div></div>
+  <div class="sum-card"><div class="sum-num">7</div><div class="sum-label">Cidades</div></div>
+  <div class="sum-card"><div class="sum-num">~R$30k</div><div class="sum-label">Budget 3 pax</div></div>
+</div>
+
+<!-- HOTELS SECTION -->
+<div class="hotels-section">
+  <div class="section-title">Seus hotéis confirmados <span style="font-size:12px;color:var(--mid);font-weight:400">· clique nos botões para ver mais fotos</span></div>
+  <div class="hotel-cards">
+
+    <!-- SHANGHAI -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=Blossom+House+Shanghai+On+The+Bund+hotel&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=300&fit=crop&q=80" alt="Blossom House Shanghai">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">Blossom House · Shanghai On The Bund</div>
+        <div class="hotel-dates">26–28 Abr · 2 noites</div>
+        <div class="hotel-stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia ✓</span>
+          <span class="htag htag-cafe">Café (¥138/pax)</span>
+          <span class="htag htag-no">Sem piscina</span>
+        </div>
+        <div class="hotel-loc">📍 386 Renmin Road, Huangpu — beira do Bund</div>
+        <div class="hotel-dist">
+          The Bund: 8 min a pé · Yu Garden: 5 min a pé · Shanghai Tower: 15 min táxi
+        </div>
+        <div class="hotel-transport">🚇 Metro Yuyuan Garden: 3 min a pé · Táxi aeroporto PVG: ~50 min R$60 / Pudong SZ: 15 min R$20 · Melhor deslocamento: metrô + a pé</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=Blossom+House+Shanghai+On+The+Bund+hotel&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/Blossom+House+Shanghai+On+The+Bund+386+Renmin+Road" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://www.booking.com/searchresults.html?ss=Blossom+House+Shanghai+On+The+Bund" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUANGZHOU -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=China+Hotel+Guangzhou+Marriott&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&h=300&fit=crop&q=80" alt="China Hotel Guangzhou">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">China Hotel Guangzhou (Marriott)</div>
+        <div class="hotel-dates">28 Abr–07 Mai · 9 noites</div>
+        <div class="hotel-stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia 24h ✓</span>
+          <span class="htag htag-pool">Piscina outdoor ✓</span>
+          <span class="htag htag-spa">Spa + sauna ✓</span>
+          <span class="htag htag-cafe">Café buffet ✓</span>
+        </div>
+        <div class="hotel-loc">📍 122 Liu Hua Road, Yue Xiu — centro</div>
+        <div class="hotel-dist">
+          Metro direta para Canton Fair (Pazhou): 20 min · Beijing Lu: 10 min metrô · Canton Tower: 25 min metrô
+        </div>
+        <div class="hotel-transport">🚇 Yuexiu Park Station: porta do hotel · 🚌 Ônibus próprio para Canton Fair incluído · Táxi aeroporto GZ: 30 min ~R$45</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=China+Hotel+Guangzhou+Marriott&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/China+Hotel+Guangzhou+Marriott+Liu+Hua+Road" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://www.marriott.com/search/findHotels.mi?destinationAddress.destination=China+Hotel+Guangzhou" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHENZHEN -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=Huaqiang+Plaza+Hotel+Shenzhen&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=300&fit=crop&q=80" alt="Huaqiang Plaza Hotel Shenzhen">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">Huaqiang Plaza Hotel Shenzhen</div>
+        <div class="hotel-dates">07–09 Mai · 2 noites</div>
+        <div class="hotel-stars">★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia ✓</span>
+          <span class="htag htag-cafe">Café buffet ✓</span>
+        </div>
+        <div class="hotel-loc">📍 1019 Huaqiang North Road, Futian — centro tecnológico</div>
+        <div class="hotel-dist">
+          Huaqiangbei Electronics Market: 2 min a pé · OCT-LOFT: 15 min táxi · Ping An Finance Centre: 20 min táxi
+        </div>
+        <div class="hotel-transport">🚇 Huaqianglu Station: 3 min a pé · Para HK: trem Lo Wu ~40 min R$15 · Táxi aeroporto SZ: 35 min ~R$50</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=Huaqiang+Plaza+Hotel+Shenzhen&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/Huaqiang+Plaza+Hotel+Shenzhen+Futian" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://www.booking.com/searchresults.html?ss=Huaqiang+Plaza+Hotel+Shenzhen" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HONG KONG -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=Hopewell+Hotel+Hong+Kong+Wan+Chai&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&h=300&fit=crop&q=80" alt="Hopewell Hotel Hong Kong">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">Hopewell Hotel Hong Kong</div>
+        <div class="hotel-dates">09–10 Mai · 1 noite</div>
+        <div class="hotel-stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia ✓</span>
+          <span class="htag htag-pool">Piscina ✓</span>
+          <span class="htag htag-cafe">Café disponível</span>
+        </div>
+        <div class="hotel-loc">📍 15 Kennedy Road, Wan Chai — Central HK</div>
+        <div class="hotel-dist">
+          Victoria Peak: 15 min táxi · Tsim Sha Tsui: 10 min MTR · The Chairman: 8 min táxi
+        </div>
+        <div class="hotel-transport">🚇 Wan Chai MTR: 5 min a pé · Aeroporto HKG: 40 min trem expresso ~HK$115 · Táxi para restaurantes: R$20–35 por corrida</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=Hopewell+Hotel+Hong+Kong+Wan+Chai&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/Hopewell+Hotel+Hong+Kong+15+Kennedy+Road" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://www.hopewellhotel.com" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKYO -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=Hotel+Villa+Fontaine+Grand+Tokyo+Shiodome&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&h=300&fit=crop&q=80" alt="Villa Fontaine Tokyo">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">Hotel Villa Fontaine Grand Tokyo-Shiodome</div>
+        <div class="hotel-dates">11–16 Mai · 5 noites</div>
+        <div class="hotel-stars">★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia Technogym ✓ grátis</span>
+          <span class="htag htag-cafe">Café buffet (¥3.700)</span>
+          <span class="htag htag-no">Sem piscina</span>
+        </div>
+        <div class="hotel-loc">📍 Higashi-Shinbashi 1-9-2, Minato — Shiodome</div>
+        <div class="hotel-dist">
+          Tsukiji Market: 5 min a pé · Ginza: 10 min a pé · Shibuya: 15 min metrô · Asakusa: 20 min metrô
+        </div>
+        <div class="hotel-transport">🚇 Shiodome Station: 1 min (underground) · Shimbashi: 10 min a pé · Haneda HND: 25 min monorail R$20 · Narita NRT: 60 min trem R$80</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=Hotel+Villa+Fontaine+Grand+Tokyo+Shiodome&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/Hotel+Villa+Fontaine+Grand+Tokyo+Shiodome" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://www.hvf.jp/eng/grand-shiodome/" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OSAKA -->
+    <div class="hotel-card">
+      <a class="hotel-img-wrap" href="https://www.google.com/search?q=Mercure+Tokyu+Stay+Osaka+Namba&tbm=isch" target="_blank" rel="noopener">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1590559899731-a382839e5549?w=600&h=300&fit=crop&q=80" alt="Mercure Osaka Namba">
+        <div class="hotel-img-overlay"><span>📸 Ver mais fotos</span></div>
+      </a>
+      <div class="hotel-body">
+        <div class="hotel-name">Mercure Tokyu Stay Osaka Namba</div>
+        <div class="hotel-dates">16–19 Mai · 3 noites</div>
+        <div class="hotel-stars">★★★★</div>
+        <div class="hotel-tags">
+          <span class="htag htag-gym">Academia 24h ✓</span>
+          <span class="htag htag-cafe">Café buffet (¥2.750)</span>
+          <span class="htag htag-no">Sem piscina</span>
+        </div>
+        <div class="hotel-loc">📍 2-4 Nishishinsaibashi, Chuo — Namba</div>
+        <div class="hotel-dist">
+          Dotonbori: 4 min a pé · Amerika-Mura: 1 min a pé · Shinsaibashi: 2 min a pé · Kyoto: 30 min trem
+        </div>
+        <div class="hotel-transport">🚇 Namba Station: 5 min a pé · Shinsaibashi: 5 min a pé · Shinkansen Osaka → Tokyo: 2h30 da Shin-Osaka Station (20 min táxi)</div>
+        <div class="hotel-links">
+          <a class="hlink primary" href="https://www.google.com/search?q=Mercure+Tokyu+Stay+Osaka+Namba&tbm=isch" target="_blank" rel="noopener">📸 Mais fotos</a>
+          <a class="hlink" href="https://www.google.com/maps/search/Mercure+Osaka+Namba+Nishishinsaibashi" target="_blank" rel="noopener">📍 Maps</a>
+          <a class="hlink" href="https://all.accor.com/hotel/B5P1/index.en.shtml" target="_blank" rel="noopener">🏨 Site</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg"><span class="ldot a-see">VER</span>Passeio</div>
+  <div class="leg"><span class="ldot a-eat">COM</span>Restaurante</div>
+  <div class="leg"><span class="ldot a-bar">BAR</span>Bar/Noite</div>
+  <div class="leg"><span class="ldot a-fair">FAIR</span>Canton Fair</div>
+  <div class="leg"><span class="ldot a-tip">DICA</span>Dica prática</div>
+</div>
+
+<!-- CANTON FAIR BANNER -->
+<div class="fair-banner">
+  <div class="fair-top">
+    <span class="fair-badge">139ª EDIÇÃO · CHINA LINK</span>
+    <span class="fair-title">Canton Fair 2026</span>
+    <a class="fair-site-btn" href="https://www.cantonfair.org.cn/en-US" target="_blank" rel="noopener">🌐 Site oficial</a>
+  </div>
+  <div class="fair-phases">
+    <div class="fp"><div class="fpn">Fase 1</div><div class="fpd">15–19 Abr</div><div class="fpc">Eletrônicos, máquinas, veículos, energia renovável</div><div class="fpy">Em trânsito para Shanghai</div></div>
+    <div class="fp"><div class="fpn">Fase 2</div><div class="fpd">23–27 Abr</div><div class="fpc">Móveis, home decor, presentes, cerâmica, materiais</div><div class="fpy">Chegam GZ dia 28 — fase encerrada</div></div>
+    <div class="fp active"><div class="fpn">Fase 3 ★ Vocês aqui</div><div class="fpd">01–05 Mai</div><div class="fpc">Têxteis, calçados, bolsas, brinquedos, alimentos, saúde, roupas</div><div class="fpy">5 dias completos · ônibus do hotel · 09h–18h</div></div>
+  </div>
+  <div class="fair-schedule">
+    <div class="fst">Agenda diária — China Link</div>
+    <div class="fsr"><div class="fsb">30 Abr Qui</div><div class="fst2">Workshop Lincoln Fracari + entrega de crachás no Dong Fang Hotel</div></div>
+    <div class="fsr"><div class="fsb">01 Mai Sex</div><div class="fst2">Canton Fair 09h–18h<div class="fsn">Noite: Beijing Lu — metrô</div></div></div>
+    <div class="fsr"><div class="fsb">02 Mai Sáb</div><div class="fst2">Canton Fair 09h–18h<div class="fsn">Noite: Tian He — metrô</div></div></div>
+    <div class="fsr"><div class="fsb">03 Mai Dom</div><div class="fst2">Canton Fair 09h–18h<div class="fsn">Noite: Cruzeiro Rio das Pérolas (pago no Brasil) — ônibus do hotel</div></div></div>
+    <div class="fsr"><div class="fsb">04 Mai Seg</div><div class="fst2">Canton Fair 09h–18h<div class="fsn">Noite: Visita fábrica + Mercado de Eletrônicos Shenzhen — ônibus do hotel</div></div></div>
+    <div class="fsr"><div class="fsb">05 Mai Ter</div><div class="fst2">Canton Fair manhã — retirada de amostras<div class="fsn">Tarde: Zhan Xi Lu — Feira das Réplicas (caminhando)</div></div></div>
+  </div>
+  <div class="fair-tip">📍 China Import and Export Fair Complex · 382 Yuejiang Zhong Road, Haizhu · Metro Linha 8 → Pazhou · 09h30–18h00 · cantonfair.org.cn</div>
+</div>
+
+<!-- FLIGHT 1 -->
+<div class="frow"><span>✈</span><span class="fc">LA3557 + ET0507 + ET0684</span><span class="fd">24/04 Sex BH 20h15 → GRU 21h35 · 25/04 01h45 → Addis · 23h30 → Shanghai PVG 26/04 Dom 15h15</span></div>
+
+<!-- CHINA -->
+<div class="sec-hdr"><div class="sec-flag">🇨🇳</div><div class="sec-info"><h2>China</h2><p>Shanghai · Guangzhou + Canton Fair · Shenzhen · Hong Kong</p></div></div>
+
+<div class="days">
+
+<!-- 26 ABR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Dom 26 Abr</span><div><div class="day-title">Chegada Shanghai — Blossom House On The Bund</div><div class="day-sub">Pouso 15h15 PVG T2 · Check-in após 15h · Academia disponível</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-tip">Dica</span><div class="at"><span class="an">Chegada & setup</span><span class="ad">Imigração "foreigners", ativa VPN, chip China Mobile no aeroporto (~¥100). Táxi PVG → hotel: ~50 min, R$60.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">The Bund (8 min a pé do hotel)</span><span class="ad">Passeio ao entardecer pelo calçadão. Hotel está na Renmin Road — cruzar o Bund a pé é perfeito.</span></div></div>
+      <div class="act"><span class="ab a-bar">Bar</span><div class="at"><span class="an">Bar Rouge — Bund 18, 7º andar</span><span class="ad">10 min a pé do hotel. Vista do rio, música, agitado. Drinques ~¥120. Primeira noite.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Jantar</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Mr+and+Mrs+Bund+Shanghai+restaurant&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=250&fit=crop&q=80" alt="Mr Mrs Bund"></a>
+          <div class="rb"><div class="rn">Mr & Mrs Bund</div><div class="rt">Francesa/Frutos do mar · Bund 18, 6º · 10 min a pé</div><div class="rpr"><span class="mbadge">MICHELIN</span><span class="rp">R$550–750</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://mmbund.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/explore/tags/mrandmrsbund/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acards">
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?w=400&h=200&fit=crop&q=80" alt="Bund"><div class="ainfo"><div class="aname">The Bund à noite</div><div class="adet">8 min a pé do hotel</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 27 ABR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Seg 27 Abr</span><div><div class="day-title">Shanghai — Dia Completo</div><div class="day-sub">Check-out amanhã cedo · Use a academia do hotel de manhã</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Yu Garden (5 min a pé)</span><span class="ad">Jardim Dinastia Ming + mercado ao redor. Café da manhã com street food local.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">French Concession (15 min metrô)</span><span class="ad">Bairro mais charmoso de Shanghai. Ruas arborizadas, cafés, galerias. Tarde.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Shanghai Tower — 118º andar (15 min táxi)</span><span class="ad">2º prédio mais alto do mundo. Vista 360°. ~¥180/pessoa. ~R$25 por táxi.</span></div></div>
+      <div class="act"><span class="ab a-bar">Bar</span><div class="at"><span class="an">Flair Bar — Ritz-Carlton 58º (20 min táxi)</span><span class="ad">Vista panorâmica de Shanghai à noite. Drinques ~¥120. Táxi ~R$20.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Restaurantes</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Din+Tai+Fung+Shanghai+xiaolongbao&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=250&fit=crop&q=80" alt="Din Tai Fung"></a>
+          <div class="rb"><div class="rn">Din Tai Fung</div><div class="rt">Xiaolongbao · Almoço · 5 min a pé</div><div class="rpr"><span class="rp">R$130–180</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://www.dintaifung.com.cn" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/dintaifungusa/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Shang-Xi+Four+Seasons+Shanghai&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=250&fit=crop&q=80" alt="Shang-Xi"></a>
+          <div class="rb"><div class="rn">Shang-Xi (Four Seasons)</div><div class="rt">Cantonesa fina · Jantar · 20 min táxi</div><div class="rpr"><span class="mbadge">MICHELIN</span><span class="rp">R$600–800</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://www.fourseasons.com/pudong/dining/restaurants/shang_xi/" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/fspudong/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end days -->
+
+<!-- FLIGHT 2 -->
+<div class="frow"><span>✈</span><span class="fc">CA8581</span><span class="fd">28/04 Seg — Shanghai PVG 10h05 → Guangzhou Baiyun T1 12h35 · Check-in China Hotel (academia 24h, piscina, spa)</span></div>
+
+<div class="days">
+
+<!-- 28 ABR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Ter 28 Abr</span><div><div class="day-title">Chegada Guangzhou · China Hotel</div><div class="day-sub">Check-in a partir das 14h · Grupo China Link chega amanhã via HK</div></div></div>
+  <div class="d-full">
+    <div class="act"><span class="ab a-tip">Dica</span><div class="at"><span class="an">China Hotel tem metrô na porta</span><span class="ad">Yuexiu Park Station = saída direta do hotel. Academia 24h, piscina outdoor no 4º andar, sauna disponível.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Shamian Island (20 min táxi)</span><span class="ad">Ilha colonial europeia. Café + caminhada após check-in.</span></div></div>
+    <div class="rtitle">Restaurante</div>
+    <div class="rcards">
+      <div class="rc">
+        <a class="ri-wrap" href="https://www.google.com/search?q=Guangzhou+Restaurant+dim+sum+1935&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&h=250&fit=crop&q=80" alt="GZ Restaurant"></a>
+        <div class="rb"><div class="rn">Guangzhou Restaurant</div><div class="rt">Dim sum desde 1935 · 15 min metrô</div><div class="rpr"><span class="rp">R$180–250</span><span class="rpp">/3 pax</span></div>
+          <div class="rlinks">
+            <a class="rlink site" href="https://www.google.com/search?q=Guangzhou+Restaurant+1935+website" target="_blank" rel="noopener">🌐 Site</a>
+            <a class="rlink ig" href="https://www.instagram.com/explore/tags/guangzhourestaurant/" target="_blank" rel="noopener">📷 IG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 29 ABR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Qua 29 Abr</span><div><div class="day-title">Guangzhou · Turismo</div><div class="day-sub">Grupo China Link chega hoje via Hong Kong</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Chen Clan Ancestral Hall (15 min metrô)</span><span class="ad">Palácio Dinastia Qing, escultura em pedra e madeira.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Canton Tower (25 min metrô)</span><span class="ad">600m + cruzeiro Rio das Pérolas à noite.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Jantar</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Panxi+Restaurant+Guangzhou&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=250&fit=crop&q=80" alt="Panxi"></a>
+          <div class="rb"><div class="rn">Panxi Restaurant</div><div class="rt">Jardim imperial · frutos do mar · 15 min táxi</div><div class="rpr"><span class="rp">R$270–400</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://www.google.com/search?q=Panxi+Restaurant+Guangzhou+website" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/explore/tags/panxirestaurant/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acards">
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1616048056617-93b94a339009?w=400&h=200&fit=crop&q=80" alt="Canton Tower"><div class="ainfo"><div class="aname">Canton Tower</div><div class="adet">600m · cruzeiro noturno</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 30 ABR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge fair-b">Qui 30 Abr</span><div><div class="day-title">Workshop China Link + Entrega de Crachás</div><div class="day-sub">China Hotel / Dong Fang Hotel · Horário a confirmar</div></div></div>
+  <div class="d-full">
+    <div class="act"><span class="ab a-fair">Fair</span><div class="at"><span class="an">Reunião pré-feira + entrega de crachás</span><span class="ad">Orientações para os 5 dias de feira. Crachá necessário para entrar no pavilhão.</span></div></div>
+    <div class="act"><span class="ab a-fair">Fair</span><div class="at"><span class="an">Workshop Lincoln Fracari</span><span class="ad">Estratégias de sourcing, negociação com fornecedores chineses, como aproveitar a Fase 3.</span></div></div>
+    <div class="rtitle">Jantar</div>
+    <div class="rcards">
+      <div class="rc">
+        <a class="ri-wrap" href="https://www.google.com/search?q=Bingsheng+Pinwei+Guangzhou+michelin&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&h=250&fit=crop&q=80" alt="Bingsheng"></a>
+        <div class="rb"><div class="rn">Bingsheng Pinwei</div><div class="rt">Ganso assado · Char Siu · 20 min metrô</div><div class="rpr"><span class="mbadge">MICHELIN</span><span class="rp">R$220–300</span><span class="rpp">/3 pax</span></div>
+          <div class="rlinks">
+            <a class="rlink site" href="https://www.google.com/search?q=Bingsheng+Pinwei+restaurant+website" target="_blank" rel="noopener">🌐 Site</a>
+            <a class="rlink ig" href="https://www.instagram.com/explore/tags/bingsheng/" target="_blank" rel="noopener">📷 IG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01-05 MAI CANTON FAIR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge fair-b">01–05 Mai</span><div><div class="day-title">Canton Fair — Fase 3 · 5 dias completos</div><div class="day-sub">09h–18h · Ônibus China Hotel → Fair Complex · Academia disponível de manhã cedo</div></div></div>
+  <div class="d-full">
+    <div class="acards">
+      <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=200&fit=crop&q=80" alt="Canton Fair"><div class="ainfo"><div class="aname">Pavilhões da feira</div><div class="adet">1,55 mi m² · Fase 3</div></div></div>
+      <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=200&fit=crop&q=80" alt="Business"><div class="ainfo"><div class="aname">Reuniões & sourcing</div><div class="adet">Têxteis, calçados, bolsas</div></div></div>
+      <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1533749871411-5e21e14bcc7d?w=400&h=200&fit=crop&q=80" alt="Factory"><div class="ainfo"><div class="aname">04 Mai — Fábrica</div><div class="adet">+ Shenzhen Electronics</div></div></div>
+      <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=200&fit=crop&q=80" alt="Market"><div class="ainfo"><div class="aname">05 Mai — Zhan Xi Lu</div><div class="adet">Feira das Réplicas</div></div></div>
+    </div>
+    <div class="rtitle" style="margin-top:6px">Jantares nos intervalos — China Hotel como base</div>
+    <div class="rcards">
+      <div class="rc">
+        <a class="ri-wrap" href="https://www.google.com/search?q=Lai+Heen+Ritz+Carlton+Guangzhou+michelin&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=250&fit=crop&q=80" alt="Lai Heen"></a>
+        <div class="rb"><div class="rn">Lai Heen — Ritz-Carlton GZ</div><div class="rt">Cantonesa · Frutos do mar · 40º · 20 min táxi</div><div class="rpr"><span class="mbadge">MICHELIN ★★</span><span class="rp">R$700–950</span><span class="rpp">/3 pax</span></div>
+          <div class="rlinks">
+            <a class="rlink site" href="https://www.ritzcarlton.com/en/hotels/canrz-the-ritz-carlton-guangzhou/dining/lai-heen/" target="_blank" rel="noopener">🌐 Site</a>
+            <a class="rlink ig" href="https://www.instagram.com/ritzcarltonguangzhou/" target="_blank" rel="noopener">📷 IG</a>
+          </div>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="ri-wrap" href="https://www.google.com/search?q=Morgan's+Bar+Guangzhou&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&h=250&fit=crop&q=80" alt="Morgans Bar"></a>
+        <div class="rb"><div class="rn">Morgan's Bar</div><div class="rt">Melhor bar de GZ · Margarita picante · 20 min metrô</div><div class="rpr"><span class="a50">ASIA 50 BEST BARS</span><span class="rp">R$200–300</span><span class="rpp">/3 pax</span></div>
+          <div class="rlinks">
+            <a class="rlink site" href="https://www.google.com/search?q=Morgan%27s+Bar+Guangzhou+website" target="_blank" rel="noopener">🌐 Site</a>
+            <a class="rlink ig" href="https://www.instagram.com/morgansbargz/" target="_blank" rel="noopener">📷 IG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 MAI GZ → SZ -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Qua 06 Mai</span><div><div class="day-title">Guangzhou → Shenzhen · Check-in Huaqiang Plaza</div><div class="day-sub">Separação do grupo China Link · Trem rápido GZ Sul → SZ ~40 min</div></div></div>
+  <div class="d-full">
+    <div class="act"><span class="ab a-fly">Trem</span><div class="at"><span class="an">GZ Sul → Shenzhen (~40 min, ~R$15)</span><span class="ad">Estação Guangzhou South. Metro linha 2 ou 3 do China Hotel até lá.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">OCT-LOFT (15 min táxi do hotel)</span><span class="ad">Distrito criativo em fábrica industrial. Galerias, cafés de design. Melhor para fotos.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Ping An Finance Centre (20 min táxi)</span><span class="ad">4º prédio mais alto do mundo. Impressionante de baixo ou do deck.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Huaqiangbei Electronics (2 min a pé!)</span><span class="ad">Hotel está na Huaqiang North Road — saiu, já está no maior mercado de eletrônicos do mundo.</span></div></div>
+  </div>
+</div>
+
+<!-- 07-08 MAI SZ + HK -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge cn-b">Qui–Sex 07–08 Mai</span><div><div class="day-title">Shenzhen + chegada Hong Kong · Hopewell Hotel</div><div class="day-sub">07: Dia completo SZ · 08: Fronteira Lo Wu → MTR → Wan Chai</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Shenzhen Bay Park (25 min táxi)</span><span class="ad">Orla moderna com vista para HK. Pôr do sol.</span></div></div>
+      <div class="act"><span class="ab a-fly">Fronteira</span><div class="at"><span class="an">Shenzhen → Hong Kong via Lo Wu (08 Mai)</span><span class="ad">Trem até Lo Wu Station (~20 min), cruzar fronteira a pé, pegar MTR do lado HK. ~40 min total, R$15.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Victoria Peak (15 min táxi do Hopewell)</span><span class="ad">Tram histórico, vista icônica da baía. Vá ao anoitecer.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Tsim Sha Tsui (10 min MTR do hotel)</span><span class="ad">Calçadão com skyline de HK Island ao entardecer.</span></div></div>
+      <div class="act"><span class="ab a-bar">Bar</span><div class="at"><span class="an">Ozone Bar 118º (35 min táxi do Hopewell)</span><span class="ad">Bar mais alto do mundo. Última noite em HK. ~HK$150/drinque.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Restaurantes HK</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=The+Chairman+restaurant+Hong+Kong&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&h=250&fit=crop&q=80" alt="The Chairman"></a>
+          <div class="rb"><div class="rn">The Chairman</div><div class="rt">Cantonesa · Central · 8 min táxi</div><div class="rpr"><span class="mbadge">MICHELIN ★</span><span class="a50">#1 ÁSIA</span><span class="rp">R$800–1.100</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://thechairmangroup.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/thechairmanhk/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Tim+Ho+Wan+dim+sum+Hong+Kong&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=250&fit=crop&q=80" alt="Tim Ho Wan"></a>
+          <div class="rb"><div class="rn">Tim Ho Wan</div><div class="rt">Dim sum Michelin acessível · 10 min MTR</div><div class="rpr"><span class="mbadge">MICHELIN ★</span><span class="rp">R$130–180</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://www.timhowan.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/timhowanhk/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acards">
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1506970845246-18f21d533b20?w=400&h=200&fit=crop&q=80" alt="HK Skyline"><div class="ainfo"><div class="aname">Victoria Peak</div><div class="adet">15 min táxi do hotel</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end days -->
+
+<!-- FLIGHT HK → TOKYO -->
+<div class="frow"><span>✈</span><span class="fc">UO628 — Hong Kong Express</span><span class="fd">10/05 Dom HKG 20h00 → Tokyo Haneda HND 01h20 (+1) · Lugares 1D/1E/1F · Aeroporto: 40 min trem (~HK$115) do Hopewell</span></div>
+
+<!-- JAPÃO -->
+<div class="sec-hdr"><div class="sec-flag">🇯🇵</div><div class="sec-info"><h2>Japão</h2><p>Tokyo · Kyoto bate-volta · Osaka</p></div></div>
+
+<div class="days">
+
+<!-- TOKYO 11-15 MAI -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge jp-b">11–15 Mai · 5 noites</span><div><div class="day-title">Tokyo — Villa Fontaine Grand Shiodome</div><div class="day-sub">Pouso HND 01h20 · Academia Technogym grátis · Café buffet ¥3.700 · 1 min do metrô</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-tip">Dica</span><div class="at"><span class="an">Suica Card no aeroporto HND</span><span class="ad">Metrô, ônibus e 7-Eleven. Do HND ao hotel: monorail + metrô ~40 min, R$20.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Tsukiji Market (5 min a pé!)</span><span class="ad">Sushi fresco, atum bluefin, wagyu. Hotel está a menos de 1km. Chegue às 8h.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Ginza (10 min a pé)</span><span class="ad">Compras premium, arquitetura contemporânea. Bairro ao lado do hotel.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Asakusa + Senso-ji (20 min metrô)</span><span class="ad">Templo mais antigo de Tokyo. Vá cedo para evitar multidão.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Shibuya Crossing (15 min metrô)</span><span class="ad">Cruzamento mais famoso do mundo. Scramble Square deck 230m.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Harajuku + Meiji Shrine (20 min metrô)</span><span class="ad">Moda pop + santuário xintoísta na floresta. Tarde perfeita.</span></div></div>
+      <div class="act"><span class="ab a-bar">Bar</span><div class="at"><span class="an">Golden Gai — Shinjuku (20 min metrô)</span><span class="ad">200+ bares minúsculos de 6 pessoas. Vida noturna japonesa autêntica.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Restaurantes Tokyo</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Sushi+Masuda+Tokyo+michelin&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=250&fit=crop&q=80" alt="Sushi Masuda"></a>
+          <div class="rb"><div class="rn">Sushi Masuda</div><div class="rt">Omakase · Omotesando · 20 min metrô</div><div class="rpr"><span class="mbadge">MICHELIN ★</span><span class="rp">R$1.000–1.500</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://www.google.com/search?q=Sushi+Masuda+Tokyo+reservation" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/explore/tags/sushimasuda/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Oniku+Karyu+Ginza+wagyu&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=250&fit=crop&q=80" alt="Wagyu"></a>
+          <div class="rb"><div class="rn">Oniku Karyu</div><div class="rt">Wagyu kaiseki A5 · Ginza · 10 min a pé</div><div class="rpr"><span class="mbadge">MICHELIN ★</span><span class="rp">R$1.200–1.800</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://onikukaryu.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/onikukaryu/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Ichiran+Ramen+Shibuya+tonkotsu&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=250&fit=crop&q=80" alt="Ramen"></a>
+          <div class="rb"><div class="rn">Ichiran Ramen</div><div class="rt">Tonkotsu cabines · Shibuya · 15 min metrô</div><div class="rpr"><span class="rp">R$70–100</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://en.ichiran.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/ichiran_1960/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Kobe+Beef+Kaiseki+511+Ginza&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1598134493179-51932b975e7d?w=400&h=250&fit=crop&q=80" alt="Kobe Beef"></a>
+          <div class="rb"><div class="rn">Kobe Beef Kaiseki 511</div><div class="rt">Wagyu A5 sukiyaki · Ginza · 10 min a pé</div><div class="rpr"><span class="rp">R$1.200–1.700</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://kobebeef-kaiseki-511.com" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/kobebeef_kaiseki_511/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acards">
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=200&fit=crop&q=80" alt="Shibuya"><div class="ainfo"><div class="aname">Shibuya Crossing</div><div class="adet">15 min metrô do hotel</div></div></div>
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&h=200&fit=crop&q=80" alt="Asakusa"><div class="ainfo"><div class="aname">Senso-ji · Asakusa</div><div class="adet">20 min metrô do hotel</div></div></div>
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=400&h=200&fit=crop&q=80" alt="Tsukiji"><div class="ainfo"><div class="aname">Tsukiji Market</div><div class="adet">5 min a pé do hotel!</div></div></div>
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=400&h=200&fit=crop&q=80" alt="Golden Gai"><div class="ainfo"><div class="aname">Golden Gai</div><div class="adet">20 min metrô do hotel</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHINKANSEN -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge jp-b">Sáb 16 Mai</span><div><div class="day-title">Tokyo → Osaka · Check-in Mercure Namba</div><div class="day-sub">Shinkansen ~2h30 · Academia 24h · Hotel a 4 min do Dotonbori</div></div></div>
+  <div class="d-full">
+    <div class="act"><span class="ab a-fly">Trem</span><div class="at"><span class="an">Shinkansen Nozomi — Tokyo → Osaka (~2h30, ~¥13.500/pax = R$300/3 pax)</span><span class="ad">Saída de Tokyo Station: 15 min metrô do hotel. Chegada Shin-Osaka, metrô até Namba.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Dotonbori à noite (4 min a pé do hotel!)</span><span class="ad">A rua mais famosa do Japão para comida. Takoyaki, okonomiyaki, ramen, néon.</span></div></div>
+    <div class="act"><span class="ab a-eat">Comer</span><div class="at"><span class="an">Takoyaki de rua no Dotonbori</span><span class="ad">Bolinhos de polvo. Na rua mesmo. ~¥600/porção. A pé do hotel.</span></div></div>
+  </div>
+</div>
+
+<!-- KYOTO -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge jp-b">Dom 17 Mai</span><div><div class="day-title">Kyoto — Bate-volta · Dorme no Mercure Namba</div><div class="day-sub">Trem 30 min · Saia às 7h · Volta à noite</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-fly">Trem</span><div class="at"><span class="an">Osaka (Namba) → Kyoto (~40 min, ~¥600/pax)</span><span class="ad">Kintetsu-Kyoto Line ou Hankyu. Do hotel a pé até Namba Station.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Fushimi Inari (20 min de Kyoto Station)</span><span class="ad">Torii laranja subindo a montanha. Vá antes das 8h. A foto mais icônica do Japão.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Kiyomizu-dera (20 min de ônibus)</span><span class="ad">Templo na encosta, vista panorâmica de Kyoto.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Gion (10 min de ônibus)</span><span class="ad">Bairro das gueixas. Ruelas de pedra, lanterneas ao anoitecer.</span></div></div>
+      <div class="act"><span class="ab a-eat">Comer</span><div class="at"><span class="an">Nishiki Market — almoço ambulante</span><span class="ad">Tofu, mochi, sake. ~R$40/pessoa. Caminhando de Gion.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="acards">
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=400&h=200&fit=crop&q=80" alt="Fushimi Inari"><div class="ainfo"><div class="aname">Fushimi Inari</div><div class="adet">Torii laranja · foto icônica</div></div></div>
+        <div class="acard"><img class="aimg" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=200&fit=crop&q=80" alt="Gion"><div class="ainfo"><div class="aname">Gion</div><div class="adet">Bairro das gueixas</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OSAKA DIA -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge jp-b">Seg 18 Mai</span><div><div class="day-title">Osaka — Dia Completo</div><div class="day-sub">Hotel no coração de Namba · tudo a pé ou metrô curto</div></div></div>
+  <div class="day-body">
+    <div class="d-left">
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Osaka Castle (20 min metrô)</span><span class="ad">Castelo medieval + jardim imenso. Vista da cidade do topo.</span></div></div>
+      <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Shinsaibashi + Amerika-Mura (2 min a pé!)</span><span class="ad">Compras, streetwear japonês. Hotel está na Nishishinsaibashi.</span></div></div>
+      <div class="act"><span class="ab a-bar">Bar</span><div class="at"><span class="an">Izakaya em Namba (4 min a pé)</span><span class="ad">Bar japonês tradicional. Cerveja, grelhados. Última noite em Osaka.</span></div></div>
+    </div>
+    <div class="d-right">
+      <div class="rtitle">Jantar Osaka</div>
+      <div class="rcards">
+        <div class="rc">
+          <a class="ri-wrap" href="https://www.google.com/search?q=Kani+Doraku+Dotonbori+crab&tbm=isch" target="_blank" rel="noopener"><img class="ri" src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=250&fit=crop&q=80" alt="Kani Doraku"></a>
+          <div class="rb"><div class="rn">Kani Doraku</div><div class="rt">Caranguejo fresco · Dotonbori · 4 min a pé</div><div class="rpr"><span class="rp">R$450–600</span><span class="rpp">/3 pax</span></div>
+            <div class="rlinks">
+              <a class="rlink site" href="https://douraku.co.jp/en/" target="_blank" rel="noopener">🌐 Site</a>
+              <a class="rlink ig" href="https://www.instagram.com/explore/tags/kanidoraku/" target="_blank" rel="noopener">📷 IG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OSAKA → TOKYO + ÚLTIMO JANTAR -->
+<div class="day">
+  <div class="day-hdr"><span class="day-badge jp-b">Ter 19 Mai</span><div><div class="day-title">Osaka → Tokyo + Último jantar</div><div class="day-sub">Check-out Mercure 11h · Shinkansen · Voo amanhã NRT 20h40</div></div></div>
+  <div class="d-full">
+    <div class="act"><span class="ab a-fly">Trem</span><div class="at"><span class="an">Shinkansen Osaka → Tokyo</span><span class="ad">Saída de Shin-Osaka (20 min táxi do Mercure). Chega em Tokyo Station.</span></div></div>
+    <div class="act"><span class="ab a-see">Ver</span><div class="at"><span class="an">Akihabara (20 min metrô de Tokyo Station)</span><span class="ad">Eletrônicos, anime, últimas compras.</span></div></div>
+    <div class="act"><span class="ab a-eat">Comer</span><div class="at"><span class="an">Kobe Beef Kaiseki 511 — Ginza (10 min a pé do hotel)</span><span class="ad">Carne A5 sukiyaki + steak. Encerramento perfeito. R$1.200–1.700 / 3 pax.</span></div></div>
+    <div class="act"><span class="ab a-tip">Dica</span><div class="at"><span class="an">⚠️ Voo sai de NARITA (NRT), não Haneda!</span><span class="ad">NRT fica ~60 min do Villa Fontaine. Narita Express (N'EX) de Shimbashi: ~80 min ~¥3.000/pax. Saia do hotel às 17h. ET0673 decola 20h40.</span></div></div>
+  </div>
+</div>
+
+</div><!-- end days -->
+
+<!-- FLIGHT BACK -->
+<div class="frow"><span>✈</span><span class="fc">ET0673 + ET0673 + ET0506 + LA4544</span><span class="fd">20/05 Ter NRT 20h40 → Seoul 23h05 · 21/05 00h20 → Addis 06h55 · 09h40 → GRU 16h20 · LA4544 22h40 → BH 23h50</span></div>
+
+<!-- BUDGET -->
+<div class="budget">
+  <div class="btitle">Orçamento — máximo R$30.000 para 3 pessoas</div>
+  <table class="btable">
+    <thead><tr><th>Categoria</th><th>Estimativa R$</th><th>Detalhes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="bcn">Shanghai (2 dias)</span></td><td>R$ 1.800</td><td>Mr&Mrs Bund + Din Tai Fung + 1 jantar médio + passeios + táxis</td></tr>
+      <tr><td><span class="bcn">Guangzhou (9 dias)</span></td><td>R$ 5.500</td><td>1× Lai Heen ★★ + Bingsheng 2× + Panxi + GZ Rest. 2× + Morgan's + táxis</td></tr>
+      <tr><td><span class="bcn">Shenzhen (2 dias)</span></td><td>R$ 700</td><td>Restaurantes locais, deslocamentos, passeios</td></tr>
+      <tr><td><span class="bcn">Hong Kong (1 noite)</span></td><td>R$ 1.800</td><td>The Chairman + Tim Ho Wan + Ozone Bar + MTR</td></tr>
+      <tr><td><span class="bjp">Tokyo (5 noites)</span></td><td>R$ 6.500</td><td>Sushi Masuda ★ + Oniku Karyu ★ + Kobe Beef 511 + Ichiran + passeios + metrô</td></tr>
+      <tr><td><span class="bjp">Kyoto bate-volta</span></td><td>R$ 600</td><td>Trens Osaka-Kyoto, entradas templos, Nishiki Market</td></tr>
+      <tr><td><span class="bjp">Osaka (3 noites)</span></td><td>R$ 2.500</td><td>Kani Doraku + Dotonbori street food + izakayas + metrô</td></tr>
+      <tr><td>Shinkansen (2× Tokyo–Osaka)</td><td>R$ 800</td><td>~¥13.500/pax × 3 pax × 2 trajetos</td></tr>
+      <tr><td>Deslocamentos gerais</td><td>R$ 1.800</td><td>Táxis, metrôs, trem SZ→HK, trens Kyoto, Narita Express</td></tr>
+      <tr><td>Compras / Imprevistos</td><td>R$ 3.000</td><td>Souvenirs, eletrônicos, roupas, emergências</td></tr>
+    </tbody>
+    <tfoot><tr class="tot"><td>Total estimado — 3 pessoas</td><td class="btot">≈ R$ 25.000–30.000</td><td>Dentro do orçamento! Hotéis já pagos excluídos.</td></tr></tfoot>
+  </table>
+  <div class="saving">💡 Para ficar em R$30k: o Lai Heen (R$700–950) é o jantar mais caro de Guangzhou — faça apenas 1 vez. Em Tokyo, escolha entre Sushi Masuda OU Oniku Karyu, não os dois no mesmo dia. Street food + ramen completam sem custo alto. O café da manhã do China Hotel e Villa Fontaine já estão pagos nas diárias — aproveite antes de sair!</div>
+</div>
+
+<div class="footer">Roteiro Asia 2026 · Rodrigo · Leticia · Leonidas · 24 Abr–21 Mai</div>
+
+</body>
+</html>
